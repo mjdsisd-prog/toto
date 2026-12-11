@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Stova — landing multi-cibles v2 (111220261311). Produit original, design maison. -->
+<!-- Stova — landing multi-cibles v3 (111220261317). Produit original, design maison. -->
 <html lang="fr" data-aud="dsi">
 <head>
 <meta charset="utf-8">
@@ -63,6 +63,7 @@ html[data-aud=esn] .btn{box-shadow:0 0 28px -6px color-mix(in srgb,var(--acc) 60
 /* ---- hero ---- */
 .hero{position:relative;overflow:hidden;background:var(--paper)}
 .hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding:74px 24px 68px}
+.heroCol{display:flex;flex-direction:column}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--fbody);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
 .kicker::before{content:"";width:26px;height:2px;background:var(--acc2)}
 html[data-aud=pme] .kicker{text-transform:none;letter-spacing:0;background:var(--soft);padding:6px 14px;border-radius:999px}
@@ -148,8 +149,9 @@ footer{padding:32px 0;color:var(--mut);font-size:13.5px;border-top:1px solid var
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 
 @media(max-width:860px){
-  .hero .wrap{grid-template-columns:1fr;padding:48px 24px}
-  .panel{min-height:0;order:2}
+  .hero .wrap{grid-template-columns:1fr;padding:30px 24px 44px}
+  .heroCol .kicker{order:0}.heroCol h1{order:1}.heroCol .cta-row{order:2;margin-top:6px}.heroCol .cta-note{order:3}.heroCol .lead{order:4;margin-top:22px;margin-bottom:0}
+  .panel{min-height:0;order:2;margin-top:24px}
   .pains,.cmp,.pgrid{grid-template-columns:1fr}
   .switch .wrap{height:auto;padding:12px 24px;flex-wrap:wrap}
   .brand{width:100%;margin-bottom:4px}
@@ -173,7 +175,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 
 <header class="hero">
   <div class="wrap">
-    <div>
+    <div class="heroCol">
       <span class="kicker" id="h_kick"></span>
       <h1 class="title" id="h_title"></h1>
       <p class="lead" id="h_lead"></p>
@@ -224,7 +226,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
   </div>
 </section>
 
-<footer><div class="wrap"><span>Stova v2 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
+<footer><div class="wrap"><span>Stova v3 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
 
 <script>
 const A={
