@@ -1,7 +1,7 @@
 # Stova — gestion de stock IT
 
 - **Accueil (landing multi-cibles)** : https://mjdsisd-prog.github.io/toto/
-- **Application (démo)** : https://mjdsisd-prog.github.io/toto/app/ — connexion `admin` / `stock2026`
+- **Application (démo)** : https://mjdsisd-prog.github.io/toto/app/ (démo) — connexion `admin` / `stock2026`
 
 La landing présente le produit selon le profil du visiteur (DSI, parc, PME, ESN), chaque cible avec son propre design. Le bouton « Ouvrir la démo » mène à l'application.
 

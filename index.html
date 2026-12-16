@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Stova — landing multi-cibles v3 (111220261317). Produit original, design maison. -->
+<!-- Stova — landing multi-cibles v4 (161220261936). Produit original, design maison. -->
 <html lang="fr" data-aud="dsi">
 <head>
 <meta charset="utf-8">
@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/nunito@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/libre-franklin@5/index.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -29,6 +30,23 @@ html[data-aud=pme]{--bg:#0B3B2E;--ink:#143A2B;--paper:#FBFCF8;--soft:#EEF6EC;--l
 /* ===== ESN — plateforme, sombre, électrique ===== */
 html[data-aud=esn]{--bg:#07070C;--ink:#0B0B12;--paper:#0C0C14;--soft:#13131F;--line:#242436;--mut:#9A9ABA;--acc:#7C5CFF;--acc2:#2CE0C4;--on-acc:#0C0C14;--fdisp:'Space Grotesk Variable',system-ui,sans-serif;--fbody:'Space Grotesk Variable',system-ui,sans-serif;--r:10px}
 html[data-aud=esn] body{background:var(--paper);color:#E7E7F2}
+/* ===== Secteurs régulés — banque, assurance, santé : clinique, précis, piste d'audit ===== */
+html[data-aud=reg]{--bg:#0C1F1C;--ink:#0E2420;--paper:#F1F6F5;--soft:#E3EDEB;--line:#CCDAD7;--mut:#51635F;--acc:#0B6B5B;--acc2:#1C3A54;--on-acc:#fff;--fdisp:'Libre Franklin Variable',system-ui,sans-serif;--fbody:'Libre Franklin Variable',system-ui,sans-serif;--r:4px}
+html[data-aud=reg] h1.title{font-weight:720;letter-spacing:-.025em}
+html[data-aud=reg] .kicker{font-family:var(--fmono);font-size:11.5px;color:var(--acc2)}
+html[data-aud=reg] .eyebrow{font-family:var(--fmono);text-transform:none;color:var(--acc2)}
+html[data-aud=reg] .pain{border-top:3px solid var(--acc);border-radius:0 0 var(--r) var(--r)}
+html[data-aud=reg] .pain .n{font-family:var(--fmono)}
+html[data-aud=reg] .cmp .us{background:var(--acc2)}
+html[data-aud=reg] .panel{background:var(--paper);border-color:var(--line)}
+.audit .seal{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.audit .seal .s{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;color:var(--acc);flex:none}
+.audit .seal b{font-size:15px;display:block}.audit .seal span{font-size:12px;color:var(--mut)}
+.audit .trail{list-style:none;margin:0;padding:0;font-family:var(--fmono);font-size:11.5px}
+.audit .trail li{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.audit .trail li:last-child{border-bottom:0}
+.audit .trail .h{color:var(--acc)}.audit .trail .t{color:var(--mut)}
+.audit .trail b{font-family:var(--fbody);font-weight:600}
 
 body{font-family:var(--fbody);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
@@ -169,6 +187,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
       <button class="tab" role="tab" data-aud="terrain">Je gère le parc</button>
       <button class="tab" role="tab" data-aud="pme">Je suis une PME</button>
       <button class="tab" role="tab" data-aud="esn">Je suis une ESN</button>
+      <button class="tab" role="tab" data-aud="reg">Banque · Assurance · Santé</button>
     </div>
   </div>
 </div>
@@ -226,7 +245,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
   </div>
 </section>
 
-<footer><div class="wrap"><span>Stova v3 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
+<footer><div class="wrap"><span>Stova v4 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
 
 <script>
 const A={
@@ -322,18 +341,42 @@ const A={
   ftitle:'Déployez votre brique stock.',
   fsub:'Ouvrez la démo et imaginez-la aux couleurs de vos clients.',
  },
+ reg:{
+  tab:'Banque · Assurance · Santé',
+  kick:'Secteurs régulés',
+  title:'Chaque actif tracé, chaque accès prouvé.',
+  lead:'Pour la banque, l’assurance et la santé : la discipline de traçabilité, de confidentialité et de preuve qu’exigent vos auditeurs, appliquée au parc informatique.',
+  cta:'Ouvrir la démonstration',
+  note:'La certification de l’hébergement (HDS pour la santé), le SSO et la double authentification relèvent du socle serveur. Stova ne prétend pas s’y substituer — il en tient la discipline côté poste.',
+  panel:'audit',
+  s1eye:'Ce que vos auditeurs exigent',
+  s1title:'La preuve, pas la promesse.',
+  s1sub:'Quatre exigences des secteurs régulés, tenues au niveau de l’outil.',
+  pains:[
+   ['Piste d’audit horodatée','Chaque mouvement, chaque prêt, chaque inventaire est daté et attribué à son auteur. Rien ne bouge sans trace.'],
+   ['Confidentialité des données','Aucune donnée ne quitte le navigateur. Pas de cloud tiers, pas de fuite par un serveur exposé.'],
+   ['Séparation des tâches','Trois rôles distincts : qui consulte, qui saisit, qui administre. Les actions interdites sont bloquées, pas seulement masquées.'],
+   ['Inventaire des actifs sensibles','Postes, téléphones durcis, matériel bancaire, dispositifs : lots, numéros de série, péremptions et réversibilité en CSV pour vos contrôles.'],
+  ],
+  s2title:'Un référentiel d’actifs tenu avec rigueur.',
+  s3title:'Stova face à un tableur partagé.',
+  cmp:['Un tableur partagé',['Modifiable sans trace ni auteur','Copié, envoyé, hors de tout contrôle','Aucune séparation des droits','Aucune preuve en cas d’audit'],'Stova',['Chaque geste horodaté et signé','Données confinées au poste','Rôles et droits appliqués','Export de preuve à la demande']],
+  ftitle:'Mettez vos actifs sous preuve.',
+  fsub:'Ouvrez la démonstration et parcourez-la avec vos exigences de conformité.',
+ },
 };
-const CAPS=['Multi-sites','Scan caméra & douchette','Prêts & retours','Inventaires ABC','Étiquettes Code 128','Réappro par délai fournisseur','Commandes & réceptions','Exports PDF & CSV','Sauvegarde JSON','Clair & sombre','Hors-ligne','4 langues'];
+const CAPS=['Multi-sites','Scan caméra & douchette','Prêts & retours','Inventaires ABC','Lots, séries & péremptions','Étiquettes Code 128','Réappro par délai fournisseur','Commandes & réceptions','Rôles & droits','Journal d’audit','Exports PDF & CSV','Sauvegarde JSON','Clair & sombre','Hors-ligne'];
 const $=s=>document.querySelector(s);
 function barcode(){let x='',w=0;const bars=[];let seed=7;const r=()=>(seed=(seed*1103515245+12345)&0x7fffffff)/0x7fffffff;
  while(w<300){const bw=1+Math.round(r()*4);bars.push([w,bw]);w+=bw+1+Math.round(r()*3);}
  return `<svg class="barcode" viewBox="0 0 ${w} 46" preserveAspectRatio="none" aria-hidden="true">${bars.map(([a,b])=>`<rect x="${a}" y="0" width="${b}" height="46" fill="currentColor"/>`).join('')}</svg>`;}
 function panelFor(kind){
- const health=`<div class="healthbar"><i class="ok" style="flex:41"></i><i class="lo" style="flex:19"></i><i class="no" style="flex:3"></i></div><div class="plegend"><span><i style="background:#1E9E6A"></i>41 en stock</span><span><i style="background:#E9A23B"></i>19 sous le seuil</span><span><i style="background:#D9463E"></i>3 en rupture</span></div>`;
- const grid=`<div class="pgrid"><div class="pcard"><b>47 780 €</b><span>valeur du stock</span></div><div class="pcard"><b>97 %</b><span>taux de disponibilité</span></div><div class="pcard"><b>5</b><span>sites suivis</span></div><div class="pcard"><b>63</b><span>références</span></div></div>`;
- if(kind==='scan')return `<span class="ptag">// terminal de scan</span><div class="pcard" style="text-align:center;padding:30px"><b style="font-size:16px;font-family:var(--fdisp);text-transform:uppercase">SSD-1T · Disque SSD 1 To</b>${barcode()}<span style="color:var(--mut);font-size:13px">Stock 12 · dispo 4 · emplacement A-13-2</span></div><div style="margin-top:12px;color:var(--acc);font-weight:700;text-transform:uppercase;font-family:var(--fdisp)">▸ Sortie −1 enregistrée</div>`;
+ const health=`<div class="healthbar"><i class="ok" style="flex:136"></i><i class="lo" style="flex:29"></i><i class="no" style="flex:7"></i></div><div class="plegend"><span><i style="background:#1E9E6A"></i>136 en stock</span><span><i style="background:#E9A23B"></i>29 sous le seuil</span><span><i style="background:#D9463E"></i>7 en rupture</span></div>`;
+ const grid=`<div class="pgrid"><div class="pcard"><b>3,97 M€</b><span>valeur du stock</span></div><div class="pcard"><b>96 %</b><span>taux de disponibilité</span></div><div class="pcard"><b>172</b><span>références · 5 sites</span></div><div class="pcard"><b>49 880</b><span>unités en stock</span></div></div>`;
+ if(kind==='scan')return `<span class="ptag">// terminal de scan</span><div class="pcard" style="text-align:center;padding:30px"><b style="font-size:16px;font-family:var(--fdisp);text-transform:uppercase">PC-PORT-14 · Portable 14" 16 Go</b>${barcode()}<span style="color:var(--mut);font-size:13px">Stock 84 · dispo 79 · emplacement A-13-2</span></div><div style="margin-top:12px;color:var(--acc);font-weight:700;text-transform:uppercase;font-family:var(--fdisp)">▸ Prêt enregistré · retour suivi</div>`;
  if(kind==='soft')return `<span class="ptag">Votre stock, en un coup d’œil</span>${health}${grid}`;
- if(kind==='grid')return `<span class="ptag">// 3 clients · 5 sites</span>${['Client Nord','Client Centre','Agence Est'].map((c,i)=>`<div class="pcard" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:15px;font-family:var(--fbody)">${c}</b><span>${[18,24,11][i]} références</span></span><span style="color:var(--acc2);font-family:var(--fmono);font-size:13px">${['6 240 €','9 870 €','3 120 €'][i]}</span></div>`).join('')}`;
+ if(kind==='grid')return `<span class="ptag">// 3 clients · 5 sites · 172 réf.</span>${[['Client Banque',640,'1,42 M€'],['Client Assurance',310,'0,91 M€'],['Client Santé',180,'0,58 M€']].map(c=>`<div class="pcard" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:15px;font-family:var(--fbody)">${c[0]}</b><span>${c[1]} références</span></span><span style="color:var(--acc2);font-family:var(--fmono);font-size:13px">${c[2]}</span></div>`).join('')}`;
+ if(kind==='audit')return `<div class="audit"><div class="seal"><span class="s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Piste d’audit · poste IT central</b><span>172 références · 5 sites · tout horodaté</span></div></div><ul class="trail">${[['16/12 18:42','SORTIE','Nasser','PC-PORT-14 × 3 · prêt agence'],['16/12 17:08','INVENTAIRE','Marc Démo','Zone A clôturée · 1 écart'],['16/12 16:30','RÉCEPTION','Hugo Démo','SMART-SEC × 40 · CA-2026-0101'],['16/12 15:55','AJUSTEMENT','Nasser','TON-NOIR-XL +6 · comptage'],['16/12 15:12','TRANSFERT','Hugo Démo','ECR-27-4K × 8 → Agence Est']].map(x=>`<li><span class="h">${x[1]}</span><span><b>${x[3]}</b><br><span class="t">${x[0]} · ${x[2]}</span></span></li>`).join('')}</ul></div>`;
  return `<span class="ptag">Tableau de bord · tous les sites</span>${health}${grid}`;
 }
 let cur='dsi';
