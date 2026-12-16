@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Stova — landing multi-cibles v6 (161220261957). Produit original, design maison. -->
+<!-- Stova — landing multi-cibles v7 (161220262001). Produit original, design maison. -->
 <html lang="fr" data-aud="dsi">
 <head>
 <meta charset="utf-8">
@@ -257,7 +257,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
   </div>
 </section>
 
-<footer><div class="wrap"><span>Stova v6 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
+<footer><div class="wrap"><span>Stova v7 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
 
 <script>
 const A={
@@ -441,6 +441,9 @@ function render(a){
  $('#s3_title').textContent=d.s3title;
  $('#s3_grid').innerHTML=`<div class="them"><h3>${d.cmp[0]}</h3><ul>${d.cmp[1].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="us"><h3>${d.cmp[2]}</h3><ul>${d.cmp[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  $('#f_title').textContent=d.ftitle;$('#f_sub').textContent=d.fsub;$('#f_cta').textContent=d.cta;
+ const sect={banque:'banque',assurance:'assurance',medical:'sante'}[a];
+ const demo='https://mjdsisd-prog.github.io/toto/app/'+(sect?'?secteur='+sect:'');
+ $('#h_cta').href=demo;$('#f_cta').href=demo;
  history.replaceState(null,'','#'+a);
 }
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>render(t.dataset.aud)));

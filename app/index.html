@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Stova — gestion de stock IT v28 (161220261948). Produit original, code et design maison. -->
+<!-- Stova — gestion de stock IT v29 (161220262001). Produit original, code et design maison. -->
 <html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -252,6 +252,10 @@ a.tag:hover{border-color:var(--pri);color:var(--pri)}
 .stack>*,.grid>*,.wrap{min-width:0}
 td.num{white-space:nowrap}
 @media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.health{padding:18px}.health .big{font-size:34px}}
+.secbadge{display:inline-flex;align-items:center;gap:6px;background:var(--pri-soft);color:var(--pri);border:1px solid var(--pri);border-radius:999px;padding:5px 6px 5px 12px;font-weight:650;font-size:13px;white-space:nowrap}
+.secbadge button{border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;padding:2px;border-radius:50%;opacity:.65;min-height:auto}
+.secbadge button:hover{opacity:1;background:rgba(0,0,0,.1)}
+@media(max-width:860px){.secbadge span.lbl{display:none}}
 
 </style>
 </head>
@@ -259,7 +263,7 @@ td.num{white-space:nowrap}
 <div class="gate" id="gate">
   <div class="art"><div class="brand" style="padding:0"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/><circle cx="18" cy="12" r="1.6" fill="#fff" stroke="none"/></svg></span>Stova</div>
     <div><h2 id="lg_h"></h2><p id="lg_p"></p><div class="shelf" id="shelf" aria-hidden="true"></div></div>
-    <p style="color:#7E8BAE;font-size:12px;margin:0">v28 · 161220261948</p></div>
+    <p style="color:#7E8BAE;font-size:12px;margin:0">v29 · 161220262001</p></div>
   <form id="loginForm" autocomplete="on">
     <select id="langLogin" aria-label="Langue" style="justify-self:end"></select>
     <h1 id="lg_title"></h1>
@@ -385,7 +389,7 @@ const SEED={
 const C128=["11011001100","11001101100","11001100110","10010011000","10010001100","10001001100","10011001000","10011000100","10001100100","11001001000","11001000100","11000100100","10110011100","10011011100","10011001110","10111001100","10011101100","10011100110","11001110010","11001011100","11001001110","11011100100","11001110100","11101101110","11101001100","11100101100","11100100110","11101100100","11100110100","11100110010","11011011000","11011000110","11000110110","10100011000","10001011000","10001000110","10110001000","10001101000","10001100010","11010001000","11000101000","11000100010","10110111000","10110001110","10001101110","10111011000","10111000110","10001110110","11101110110","11010001110","11000101110","11011101000","11011100010","11011101110","11101011000","11101000110","11100010110","11101101000","11101100010","11100011010","11101111010","11001000010","11110001010","10100110000","10100001100","10010110000","10010000110","10000101100","10000100110","10110010000","10110000100","10011010000","10011000010","10000110100","10000110010","11000010010","11001010000","11110111010","11000010100","10001111010","10100111100","10010111100","10010011110","10111100100","10011110100","10011110010","11110100100","11110010100","11110010010","11011011110","11011110110","11110110110","10101111000","10100011110","10001011110","10111101000","10111100010","11110101000","11110100010","10111011110","10111101110","11101011110","11110101110","11010000100","11010010000","11010011100","1100011101011"];
 
 // ===================== Stova v20 — cœur =====================
-const VERSION='v28', STAMP='161220261948';
+const VERSION='v29', STAMP='161220262001';
 const D=JSON.parse(document.getElementById('data').textContent);
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -470,9 +474,17 @@ const qty=(sku,site)=>{const m=S.stock[sku]||{};return site?(m[site]||0):Object.
 const mainSite=sku=>{const m=S.stock[sku]||{};let b=homeSite(sku),v=-1;for(const k in m)if(m[k]>v){v=m[k];b=k;}return b;};
 function out30(){const lim=Date.now()-30*DAY,o={};for(const m of S.moves)if(m.ts>=lim&&(m.type==='out'||m.type==='ship'||m.type==='assign'))o[m.sku]=(o[m.sku]||0)+m.qty;return o;}
 function onOrder(){const o={};for(const po of S.pos)if(po.status!=='received')for(const l of po.lines)o[l.sku]=(o[l.sku]||0)+l.qty;return o;}
-function catalog(site=UI.site){
-  const o=out30(),oo=onOrder(),res=[];
+// secteurs : le stock se déploie selon le profil activé sur la vitrine
+const SECTOR_CATS={
+  banque:['Matériel bancaire','Postes de travail','Écrans','Accessoires','Câblage','Réseau','Sécurité','Énergie','Téléphonie','Logiciels','Abonnements','Pièces détachées'],
+  assurance:['Mobilité','Postes de travail','Écrans','Accessoires','Câblage','Téléphonie','Impression','Énergie','Logiciels','Abonnements','Audio','Pièces détachées'],
+  sante:['Santé / biomédical','Postes de travail','Écrans','Accessoires','Câblage','Réseau','Mobilité','Consommables','Impression','Énergie','Téléphonie','Pièces détachées'],
+};
+const SECTOR_LABEL={banque:'Banque',assurance:'Assurance',sante:'Santé'};
+function catalog(site=UI.site,sector=window.SECTOR){
+  const o=out30(),oo=onOrder(),res=[],sc=sector&&SECTOR_CATS[sector];
   for(const p of Object.values(S.products)){
+    if(sc&&!sc.includes(p.cat))continue;
     const m=S.stock[p.sku]||{}; if(site&&!(site in m))continue;
     const stock=site?(m[site]||0):qty(p.sku);
     const reserved=site?(site===mainSite(p.sku)?Math.min(p.reserved,stock):0):Math.min(p.reserved,stock);
@@ -486,7 +498,7 @@ function catalog(site=UI.site){
   }
   return res;
 }
-const P=sku=>catalog('').find(p=>p.sku===sku);
+const P=sku=>catalog('',null).find(p=>p.sku===sku);
 const ST_LABEL=()=>({ok:t('st_ok'),low:t('st_low'),out:t('st_out')});
 const ST_CLS={ok:'b-ok',low:'b-warn',out:'b-bad'};
 const stBadge=s=>`<span class="badge ${ST_CLS[s]}">${ST_LABEL()[s]}</span>`;
@@ -1143,6 +1155,7 @@ function shell(){
   $('#top').innerHTML=`<button class="iconbtn" id="menuBtn" data-act="menu" aria-label="Menu">${ic('menu')}</button>
    <button class="searchbtn" data-act="pal" aria-label="${t('search')}">${ic('search',17)}<span>${t('search')}</span><kbd>Ctrl K</kbd></button><div class="sp"></div>
    <select id="siteSel" aria-label="Site">${siteOpts(UI.site,true)}</select>
+   ${window.SECTOR?`<span class="secbadge" title="Stock déployé pour le secteur ${SECTOR_LABEL[window.SECTOR]}">${ic('shield',14)} ${SECTOR_LABEL[window.SECTOR]}<button data-act="clearsector" aria-label="Voir tout le parc IT">${ic('x',13)}</button></span>`:''}
    <a class="iconbtn" href="#/alertes" aria-label="${t('n_alertes')}">${ic('bell')}<span class="dot" id="bellCnt" hidden></span></a>
    <button class="iconbtn" data-act="theme" aria-label="Changer de thème">${ic(document.documentElement.dataset.theme==='dark'?'sun':'moon')}</button>`;
   $('#siteSel').addEventListener('change',e=>{UI.site=e.target.value;sessionStorage.setItem('stova_site',UI.site);route();});
@@ -1190,6 +1203,7 @@ ACT.close=closeModal;ACT.exp=el=>exportView(el.dataset.f);ACT.pal=openPalette;
 ACT.menu=()=>document.body.classList.toggle('navopen');ACT.navclose=()=>document.body.classList.remove('navopen');
 ACT.theme=el=>{const k=el.dataset.k||(document.documentElement.dataset.theme==='dark'?'light':'dark');document.documentElement.dataset.theme=k;localStorage.setItem('stova_theme',k);shell();route();};
 ACT.logout=()=>{logAct('Déconnexion');save();sessionStorage.removeItem('stova_user');location.reload();};
+ACT.clearsector=()=>{window.SECTOR=null;sessionStorage.removeItem('stova_sector');toast('Parc IT complet affiché');shell();route();};
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');
   if(a){const fn=ACT[a.dataset.act];if(fn){if(a.tagName!=='A'||a.getAttribute('href')==='#')e.preventDefault();fn(a,e);}return;}
@@ -1214,6 +1228,7 @@ $('#loginForm').addEventListener('submit',async e=>{
 });
 $('#langLogin').addEventListener('change',e=>{LANG=e.target.value;localStorage.setItem('stova_lang',LANG);gateText();});
 document.documentElement.dataset.theme=localStorage.getItem('stova_theme')||'light';
+(function(){const sp=new URLSearchParams(location.search);let sec=sp.get('secteur');if(sec&&SECTOR_CATS[sec])sessionStorage.setItem('stova_sector',sec);else sec=sessionStorage.getItem('stova_sector');window.SECTOR=(sec&&SECTOR_CATS[sec])?sec:null;})();
 load();gateText();$('#shelf').innerHTML=Array.from({length:45},(_,i)=>`<i class="${['','a','','','c','','b','',''][hash('s'+i)%9]}"></i>`).join('');
 if(me())showApp();
 
