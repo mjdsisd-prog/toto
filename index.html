@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Stova — landing multi-cibles v4 (161220261936). Produit original, design maison. -->
+<!-- Stova — landing multi-cibles v5 (161220261944). Produit original, design maison. -->
 <html lang="fr" data-aud="dsi">
 <head>
 <meta charset="utf-8">
@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/libre-franklin@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/spectral@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -30,15 +32,23 @@ html[data-aud=pme]{--bg:#0B3B2E;--ink:#143A2B;--paper:#FBFCF8;--soft:#EEF6EC;--l
 /* ===== ESN — plateforme, sombre, électrique ===== */
 html[data-aud=esn]{--bg:#07070C;--ink:#0B0B12;--paper:#0C0C14;--soft:#13131F;--line:#242436;--mut:#9A9ABA;--acc:#7C5CFF;--acc2:#2CE0C4;--on-acc:#0C0C14;--fdisp:'Space Grotesk Variable',system-ui,sans-serif;--fbody:'Space Grotesk Variable',system-ui,sans-serif;--r:10px}
 html[data-aud=esn] body{background:var(--paper);color:#E7E7F2}
-/* ===== Secteurs régulés — banque, assurance, santé : clinique, précis, piste d'audit ===== */
-html[data-aud=reg]{--bg:#0C1F1C;--ink:#0E2420;--paper:#F1F6F5;--soft:#E3EDEB;--line:#CCDAD7;--mut:#51635F;--acc:#0B6B5B;--acc2:#1C3A54;--on-acc:#fff;--fdisp:'Libre Franklin Variable',system-ui,sans-serif;--fbody:'Libre Franklin Variable',system-ui,sans-serif;--r:4px}
-html[data-aud=reg] h1.title{font-weight:720;letter-spacing:-.025em}
-html[data-aud=reg] .kicker{font-family:var(--fmono);font-size:11.5px;color:var(--acc2)}
-html[data-aud=reg] .eyebrow{font-family:var(--fmono);text-transform:none;color:var(--acc2)}
-html[data-aud=reg] .pain{border-top:3px solid var(--acc);border-radius:0 0 var(--r) var(--r)}
-html[data-aud=reg] .pain .n{font-family:var(--fmono)}
-html[data-aud=reg] .cmp .us{background:var(--acc2)}
-html[data-aud=reg] .panel{background:var(--paper);border-color:var(--line)}
+/* ===== Banque — premium, coffre, grand livre (ivoire + or + marine) ===== */
+html[data-aud=banque]{--bg:#0A1A30;--ink:#102038;--paper:#F7F6F0;--soft:#ECEADF;--line:#D9D3C1;--mut:#59606F;--acc:#14365F;--acc2:#A6812E;--on-acc:#fff;--fdisp:'Libre Franklin Variable',system-ui,sans-serif;--fbody:'Libre Franklin Variable',system-ui,sans-serif;--r:3px}
+html[data-aud=banque] h1.title{font-weight:720;letter-spacing:-.02em}
+html[data-aud=banque] .kicker,html[data-aud=banque] .eyebrow{font-family:var(--fmono);text-transform:none;color:var(--acc2)}
+html[data-aud=banque] .pain{border-left:3px solid var(--acc2);border-radius:0 var(--r) var(--r) 0}
+html[data-aud=banque] .pain .n{font-family:var(--fmono)}
+/* ===== Assurance — contrat, protection (pétrole serif + ambre) ===== */
+html[data-aud=assurance]{--bg:#06312F;--ink:#09302E;--paper:#F4F7F6;--soft:#E4EFEC;--line:#CBDDD8;--mut:#53645F;--acc:#0E6F66;--acc2:#C8792B;--on-acc:#fff;--fdisp:'Spectral Variable',Georgia,serif;--fbody:'Libre Franklin Variable',system-ui,sans-serif;--r:6px}
+html[data-aud=assurance] h1.title{font-weight:620;letter-spacing:-.01em}
+html[data-aud=assurance] .eyebrow{color:var(--acc)}
+html[data-aud=assurance] .pain{border-top:3px solid var(--acc);border-radius:0 0 var(--r) var(--r)}
+/* ===== Santé — clinique, hygiène (menthe + cyan médical + Inter) ===== */
+html[data-aud=medical]{--bg:#0B2E34;--ink:#0C2A30;--paper:#F2F8F9;--soft:#E1F0F1;--line:#C9E0E2;--mut:#50646A;--acc:#0E8A9E;--acc2:#128A6B;--on-acc:#fff;--fdisp:'Inter Variable',system-ui,sans-serif;--fbody:'Inter Variable',system-ui,sans-serif;--r:12px}
+html[data-aud=medical] h1.title{font-weight:760;letter-spacing:-.03em}
+html[data-aud=medical] .eyebrow{color:var(--acc)}
+html[data-aud=medical] .pain{box-shadow:0 12px 28px -22px rgba(12,42,48,.7)}
+html[data-aud=banque] .panel,html[data-aud=assurance] .panel,html[data-aud=medical] .panel{background:var(--paper);border-color:var(--line)}
 .audit .seal{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .audit .seal .s{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;color:var(--acc);flex:none}
 .audit .seal b{font-size:15px;display:block}.audit .seal span{font-size:12px;color:var(--mut)}
@@ -57,7 +67,7 @@ h1,h2,h3{font-family:var(--fdisp);line-height:1.04;letter-spacing:-.02em}
 
 /* ---- switcher ---- */
 .switch{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.switch .wrap{display:flex;align-items:center;gap:10px;height:62px}
+.switch .wrap{display:flex;align-items:center;gap:10px 14px;min-height:62px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .brand{font-family:var(--fdisp);font-weight:750;font-size:21px;display:flex;align-items:center;gap:9px;margin-right:auto;letter-spacing:-.02em}
 .brand .m{width:26px;height:26px;border-radius:calc(var(--r) + 3px);background:var(--acc);display:inline-grid;place-items:center;color:var(--on-acc)}
 html[data-aud=terrain] .brand,html[data-aud=esn] .brand{color:#fff}
@@ -187,7 +197,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
       <button class="tab" role="tab" data-aud="terrain">Je gère le parc</button>
       <button class="tab" role="tab" data-aud="pme">Je suis une PME</button>
       <button class="tab" role="tab" data-aud="esn">Je suis une ESN</button>
-      <button class="tab" role="tab" data-aud="reg">Banque · Assurance · Santé</button>
+      <button class="tab" role="tab" data-aud="banque">Banque</button>
+      <button class="tab" role="tab" data-aud="assurance">Assurance</button>
+      <button class="tab" role="tab" data-aud="medical">Santé</button>
     </div>
   </div>
 </div>
@@ -245,7 +257,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
   </div>
 </section>
 
-<footer><div class="wrap"><span>Stova v4 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
+<footer><div class="wrap"><span>Stova v5 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
 
 <script>
 const A={
@@ -341,28 +353,62 @@ const A={
   ftitle:'Déployez votre brique stock.',
   fsub:'Ouvrez la démo et imaginez-la aux couleurs de vos clients.',
  },
- reg:{
-  tab:'Banque · Assurance · Santé',
-  kick:'Secteurs régulés',
-  title:'Chaque actif tracé, chaque accès prouvé.',
-  lead:'Pour la banque, l’assurance et la santé : la discipline de traçabilité, de confidentialité et de preuve qu’exigent vos auditeurs, appliquée au parc informatique.',
+ banque:{
+  tab:'Banque',kick:'Banque',
+  title:'Du poste d’agence à la salle de marché, chaque actif sous contrôle.',
+  lead:'Parc d’agences, postes conseillers, salles de marché multi-écrans, matériel sensible (tokens, HSM, lecteurs de carte) : un référentiel unique, tracé et confidentiel.',
   cta:'Ouvrir la démonstration',
-  note:'La certification de l’hébergement (HDS pour la santé), le SSO et la double authentification relèvent du socle serveur. Stova ne prétend pas s’y substituer — il en tient la discipline côté poste.',
-  panel:'audit',
-  s1eye:'Ce que vos auditeurs exigent',
-  s1title:'La preuve, pas la promesse.',
-  s1sub:'Quatre exigences des secteurs régulés, tenues au niveau de l’outil.',
+  note:'L’hébergement certifié, le SSO et la double authentification attendus par l’ACPR relèvent du socle serveur. Stova en tient la discipline côté poste.',
+  panel:'bank',
+  s1eye:'Ce que la banque impose',s1title:'La preuve, exigée par le contrôle interne.',s1sub:'Quatre exigences du parc bancaire, tenues au niveau de l’outil.',
   pains:[
-   ['Piste d’audit horodatée','Chaque mouvement, chaque prêt, chaque inventaire est daté et attribué à son auteur. Rien ne bouge sans trace.'],
-   ['Confidentialité des données','Aucune donnée ne quitte le navigateur. Pas de cloud tiers, pas de fuite par un serveur exposé.'],
-   ['Séparation des tâches','Trois rôles distincts : qui consulte, qui saisit, qui administre. Les actions interdites sont bloquées, pas seulement masquées.'],
-   ['Inventaire des actifs sensibles','Postes, téléphones durcis, matériel bancaire, dispositifs : lots, numéros de série, péremptions et réversibilité en CSV pour vos contrôles.'],
+   ['Matériel sensible tracé','Tokens, HSM, lecteurs de carte, clés : numéro de série, détenteur, date — chaque mouvement signé.'],
+   ['Parc multi-agences','Chaque agence, chaque salle de marché, consolidés et filtrables, transferts suivis.'],
+   ['Piste d’audit pour le contrôle','Qui a sorti quoi, quand, où. Export de preuve à la demande pour l’audit interne ou l’ACPR.'],
+   ['Confidentialité stricte','Aucune donnée ne quitte le poste. Pas de cloud tiers, pas de serveur exposé à attaquer.'],
   ],
-  s2title:'Un référentiel d’actifs tenu avec rigueur.',
-  s3title:'Stova face à un tableur partagé.',
-  cmp:['Un tableur partagé',['Modifiable sans trace ni auteur','Copié, envoyé, hors de tout contrôle','Aucune séparation des droits','Aucune preuve en cas d’audit'],'Stova',['Chaque geste horodaté et signé','Données confinées au poste','Rôles et droits appliqués','Export de preuve à la demande']],
-  ftitle:'Mettez vos actifs sous preuve.',
-  fsub:'Ouvrez la démonstration et parcourez-la avec vos exigences de conformité.',
+  s2title:'Un référentiel d’actifs digne du contrôle interne.',
+  s3title:'Stova face à un tableur d’agence.',
+  cmp:['Un tableur d’agence',['Modifiable sans trace','Partagé hors de tout contrôle','Aucun droit différencié','Aucune preuve en audit'],'Stova',['Chaque geste horodaté et signé','Données confinées au poste','Rôles et séparation des tâches','Preuve exportable à la demande']],
+  ftitle:'Mettez votre parc bancaire sous preuve.',fsub:'Ouvrez la démonstration et confrontez-la à vos exigences de contrôle interne.',
+ },
+ assurance:{
+  tab:'Assurance',kick:'Assurance',
+  title:'Le parc d’un réseau d’agences et d’experts mobiles, tenu de bout en bout.',
+  lead:'Postes nomades des commerciaux, tablettes de constat des experts, flotte mobile des gestionnaires de sinistres : prêts, retours et affectations suivis, à l’échelle du réseau.',
+  cta:'Ouvrir la démonstration',
+  note:'L’archivage à valeur probante, le SSO et l’hébergement certifié relèvent du socle serveur. Stova tient la traçabilité du matériel côté poste.',
+  panel:'assu',
+  s1eye:'Ce que l’assurance demande',s1title:'Le matériel mobile, sans trou dans la chaîne.',s1sub:'Quatre réalités d’un réseau assurance, prises en charge.',
+  pains:[
+   ['Experts et commerciaux nomades','Tablettes de constat, portables, smartphones : qui détient quoi, depuis quand, retour attendu.'],
+   ['Réseau d’agences et de courtiers','Stocks cloisonnés par agence, vue consolidée au siège, transferts tracés.'],
+   ['Licences et abonnements par siège','Suites collaboratives, VPN, MDM, forfaits mobiles : comptés et suivis par siège.'],
+   ['Traçabilité RGPD','Mouvements horodatés et attribués, confidentialité des données, réversibilité en CSV pour vos contrôles.'],
+  ],
+  s2title:'Le référentiel du parc mobile d’un assureur.',
+  s3title:'Stova face à un suivi par e-mails et tableurs.',
+  cmp:['E-mails & tableurs',['Prêts perdus de vue','Retours jamais réclamés','Aucune vue réseau','Ressaisie permanente'],'Stova',['Prêts et retours suivis, retards signalés','Affectations nominatives tracées','Vue réseau consolidée','Scan et zéro ressaisie']],
+  ftitle:'Reprenez la main sur votre parc mobile.',fsub:'Ouvrez la démonstration côté réseau d’agences et experts.',
+ },
+ medical:{
+  tab:'Santé',kick:'Santé',
+  title:'Du point de soin au biomédical, chaque équipement localisé et tracé.',
+  lead:'Chariots informatisés, tablettes au lit, lecteurs CPS/Vitale, dispositifs et consommables : localisation, lots, numéros de série et péremptions, sous une traçabilité stricte.',
+  cta:'Ouvrir la démonstration',
+  note:'L’hébergement de données de santé (HDS), le SSO et le rattachement au SIH relèvent d’un socle serveur certifié. Stova ne s’y substitue pas — il tient la traçabilité des équipements côté poste.',
+  panel:'med',
+  s1eye:'Ce que la santé exige',s1title:'Tracé, localisé, prouvé — au lit du patient.',s1sub:'Quatre exigences du parc hospitalier, tenues au niveau de l’outil.',
+  pains:[
+   ['Localisation au point de soin','Chariots, tablettes, lecteurs CPS : où est chaque équipement, dans quel service, à l’instant.'],
+   ['Lots, séries et péremptions','Dispositifs et consommables suivis par lot et date de péremption — le plus proche de l’échéance sort en premier.'],
+   ['Traçabilité stricte','Chaque mouvement horodaté et attribué, pour vos contrôles et la matériovigilance.'],
+   ['Confidentialité des données','Aucune donnée ne quitte le poste. Réversibilité en CSV pour vos audits.'],
+  ],
+  s2title:'Le référentiel des équipements d’un établissement de santé.',
+  s3title:'Stova face au suivi papier et tableur.',
+  cmp:['Papier & tableur',['Équipement introuvable au bon moment','Péremptions non suivies','Aucune trace des mouvements','Inventaires interminables'],'Stova',['Localisation en temps réel par service','Lots et péremptions sous contrôle','Chaque geste tracé et signé','Inventaires au scan, écarts valorisés']],
+  ftitle:'Localisez et tracez vos équipements de soin.',fsub:'Ouvrez la démonstration avec vos exigences de traçabilité et de matériovigilance.',
  },
 };
 const CAPS=['Multi-sites','Scan caméra & douchette','Prêts & retours','Inventaires ABC','Lots, séries & péremptions','Étiquettes Code 128','Réappro par délai fournisseur','Commandes & réceptions','Rôles & droits','Journal d’audit','Exports PDF & CSV','Sauvegarde JSON','Clair & sombre','Hors-ligne'];
@@ -376,9 +422,13 @@ function panelFor(kind){
  if(kind==='scan')return `<span class="ptag">// terminal de scan</span><div class="pcard" style="text-align:center;padding:30px"><b style="font-size:16px;font-family:var(--fdisp);text-transform:uppercase">PC-PORT-14 · Portable 14" 16 Go</b>${barcode()}<span style="color:var(--mut);font-size:13px">Stock 84 · dispo 79 · emplacement A-13-2</span></div><div style="margin-top:12px;color:var(--acc);font-weight:700;text-transform:uppercase;font-family:var(--fdisp)">▸ Prêt enregistré · retour suivi</div>`;
  if(kind==='soft')return `<span class="ptag">Votre stock, en un coup d’œil</span>${health}${grid}`;
  if(kind==='grid')return `<span class="ptag">// 3 clients · 5 sites · 172 réf.</span>${[['Client Banque',640,'1,42 M€'],['Client Assurance',310,'0,91 M€'],['Client Santé',180,'0,58 M€']].map(c=>`<div class="pcard" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:15px;font-family:var(--fbody)">${c[0]}</b><span>${c[1]} références</span></span><span style="color:var(--acc2);font-family:var(--fmono);font-size:13px">${c[2]}</span></div>`).join('')}`;
- if(kind==='audit')return `<div class="audit"><div class="seal"><span class="s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Piste d’audit · poste IT central</b><span>172 références · 5 sites · tout horodaté</span></div></div><ul class="trail">${[['16/12 18:42','SORTIE','Nasser','PC-PORT-14 × 3 · prêt agence'],['16/12 17:08','INVENTAIRE','Marc Démo','Zone A clôturée · 1 écart'],['16/12 16:30','RÉCEPTION','Hugo Démo','SMART-SEC × 40 · CA-2026-0101'],['16/12 15:55','AJUSTEMENT','Nasser','TON-NOIR-XL +6 · comptage'],['16/12 15:12','TRANSFERT','Hugo Démo','ECR-27-4K × 8 → Agence Est']].map(x=>`<li><span class="h">${x[1]}</span><span><b>${x[3]}</b><br><span class="t">${x[0]} · ${x[2]}</span></span></li>`).join('')}</ul></div>`;
+ if(kind==='bank')return `<div class="audit"><div class="seal"><span class="s">${SHIELD}</span><div><b>Piste d’audit · parc bancaire</b><span>agences + salle de marché · tout horodaté</span></div></div><ul class="trail">${[['16/12 18:42','PRÊT','Nasser','Token HSM × 2 · salle de marché'],['16/12 17:30','SORTIE','Hugo Démo','Lecteur carte × 12 · agence Nord'],['16/12 16:30','RÉCEPTION','Marc Démo','PC-PORT-16 × 40 · postes conseillers'],['16/12 15:55','INVENTAIRE','Nasser','Coffre matériel · conforme'],['16/12 15:12','TRANSFERT','Hugo Démo','ECR-27-4K × 8 → salle de marché']].map(x=>`<li><span class="h">${x[1]}</span><span><b>${x[3]}</b><br><span class="t">${x[0]} · ${x[2]}</span></span></li>`).join('')}</ul></div>`;
+ if(kind==='assu')return `<span class="ptag">// réseau d’agences · experts mobiles</span>${[['Tablettes de constat','420','en prêt'],['Postes nomades experts','610','suivis'],['Smartphones gestionnaires','550','affectés'],['Licences & abonnements','4 800','sièges']].map(c=>`<div class="pcard" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:15px;font-family:var(--fbody)">${c[0]}</b><span style="color:var(--mut);font-size:12.5px"> · ${c[2]}</span></span><span style="color:var(--acc);font-family:var(--fmono);font-size:16px;font-weight:700">${c[1]}</span></div>`).join('')}`;
+ if(kind==='med')return `<div class="audit"><div class="seal"><span class="s">${CROSS}</span><div><b>Actifs au point de soin</b><span>chariots, tablettes, lecteurs CPS · tracés</span></div></div>${[['Chariots informatisés','48','en service'],['Tablettes au lit','260','en prêt'],['Lecteurs CPS / Vitale','320','affectés']].map(c=>`<div class="pcard" style="margin:8px 0;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:15px">${c[0]}</b><span style="color:var(--mut);font-size:12.5px"> · ${c[2]}</span></span><span style="font-family:var(--fmono);font-weight:700;color:var(--acc)">${c[1]}</span></div>`).join('')}<div class="pcard" style="margin-top:4px;border-color:var(--acc);display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:14px">Lot L2611-077</b><span style="color:var(--mut);font-size:12.5px"> · péremption 23/12</span></span><span style="font-family:var(--fmono);color:#A85A08;font-weight:700">13 u · J-7</span></div></div>`;
  return `<span class="ptag">Tableau de bord · tous les sites</span>${health}${grid}`;
 }
+const SHIELD='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>';
+const CROSS='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
 let cur='dsi';
 function render(a){
  cur=a;document.documentElement.dataset.aud=a;const d=A[a];
