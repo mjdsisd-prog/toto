@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Stova — landing multi-cibles v5 (161220261944). Produit original, design maison. -->
+<!-- Stova — landing multi-cibles v6 (161220261957). Produit original, design maison. -->
 <html lang="fr" data-aud="dsi">
 <head>
 <meta charset="utf-8">
@@ -257,7 +257,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
   </div>
 </section>
 
-<footer><div class="wrap"><span>Stova v5 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
+<footer><div class="wrap"><span>Stova v6 · gestion de stock IT mono-fichier · produit original, code et design maison.</span><span class="mut">Démo : admin / stock2026</span></div></footer>
 
 <script>
 const A={
@@ -417,8 +417,8 @@ function barcode(){let x='',w=0;const bars=[];let seed=7;const r=()=>(seed=(seed
  while(w<300){const bw=1+Math.round(r()*4);bars.push([w,bw]);w+=bw+1+Math.round(r()*3);}
  return `<svg class="barcode" viewBox="0 0 ${w} 46" preserveAspectRatio="none" aria-hidden="true">${bars.map(([a,b])=>`<rect x="${a}" y="0" width="${b}" height="46" fill="currentColor"/>`).join('')}</svg>`;}
 function panelFor(kind){
- const health=`<div class="healthbar"><i class="ok" style="flex:136"></i><i class="lo" style="flex:29"></i><i class="no" style="flex:7"></i></div><div class="plegend"><span><i style="background:#1E9E6A"></i>136 en stock</span><span><i style="background:#E9A23B"></i>29 sous le seuil</span><span><i style="background:#D9463E"></i>7 en rupture</span></div>`;
- const grid=`<div class="pgrid"><div class="pcard"><b>3,97 M€</b><span>valeur du stock</span></div><div class="pcard"><b>96 %</b><span>taux de disponibilité</span></div><div class="pcard"><b>172</b><span>références · 5 sites</span></div><div class="pcard"><b>49 880</b><span>unités en stock</span></div></div>`;
+ const health=`<div class="healthbar"><i class="ok" style="flex:157"></i><i class="lo" style="flex:29"></i><i class="no" style="flex:7"></i></div><div class="plegend"><span><i style="background:#1E9E6A"></i>157 en stock</span><span><i style="background:#E9A23B"></i>29 sous le seuil</span><span><i style="background:#D9463E"></i>7 en rupture</span></div>`;
+ const grid=`<div class="pgrid"><div class="pcard"><b>5,27 M€</b><span>valeur du stock</span></div><div class="pcard"><b>96 %</b><span>taux de disponibilité</span></div><div class="pcard"><b>193</b><span>références · 5 sites</span></div><div class="pcard"><b>56 499</b><span>unités en stock</span></div></div>`;
  if(kind==='scan')return `<span class="ptag">// terminal de scan</span><div class="pcard" style="text-align:center;padding:30px"><b style="font-size:16px;font-family:var(--fdisp);text-transform:uppercase">PC-PORT-14 · Portable 14" 16 Go</b>${barcode()}<span style="color:var(--mut);font-size:13px">Stock 84 · dispo 79 · emplacement A-13-2</span></div><div style="margin-top:12px;color:var(--acc);font-weight:700;text-transform:uppercase;font-family:var(--fdisp)">▸ Prêt enregistré · retour suivi</div>`;
  if(kind==='soft')return `<span class="ptag">Votre stock, en un coup d’œil</span>${health}${grid}`;
  if(kind==='grid')return `<span class="ptag">// 3 clients · 5 sites · 172 réf.</span>${[['Client Banque',640,'1,42 M€'],['Client Assurance',310,'0,91 M€'],['Client Santé',180,'0,58 M€']].map(c=>`<div class="pcard" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><span><b style="font-size:15px;font-family:var(--fbody)">${c[0]}</b><span>${c[1]} références</span></span><span style="color:var(--acc2);font-family:var(--fmono);font-size:13px">${c[2]}</span></div>`).join('')}`;
