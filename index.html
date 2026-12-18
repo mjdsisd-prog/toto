@@ -442,7 +442,7 @@ function render(a){
  $('#s3_grid').innerHTML=`<div class="them"><h3>${d.cmp[0]}</h3><ul>${d.cmp[1].map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="us"><h3>${d.cmp[2]}</h3><ul>${d.cmp[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
  $('#f_title').textContent=d.ftitle;$('#f_sub').textContent=d.fsub;$('#f_cta').textContent=d.cta;
  const sect={banque:'banque',assurance:'assurance',medical:'sante'}[a];
- const demo='https://mjdsisd-prog.github.io/toto/app/'+(sect?'?secteur='+sect:'');
+ const demo='https://mjdsisd-prog.github.io/toto/app/'+(sect?'?secteur='+sect:'')+'#/tableau';
  $('#h_cta').href=demo;$('#f_cta').href=demo;
  history.replaceState(null,'','#'+a);
 }
