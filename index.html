@@ -75,6 +75,8 @@ html[data-aud=terrain] .brand,html[data-aud=esn] .brand{color:#fff}
 .tab{font-family:var(--fbody);font-weight:650;font-size:13.5px;border:1.5px solid var(--line);background:transparent;color:var(--mut);padding:8px 14px;border-radius:999px;cursor:pointer;transition:.18s;white-space:nowrap}
 html[data-aud=terrain] .tab{border-radius:0}
 .tab:hover{border-color:var(--acc);color:var(--ink)}
+.v2{font-family:var(--fbody);font-size:11.5px;font-weight:600;color:var(--mut);border:1px dashed var(--line);border-radius:999px;padding:3px 10px;text-decoration:none;opacity:.75;white-space:nowrap;margin-left:10px}
+.v2:hover,.v2:focus-visible{opacity:1;color:var(--acc);border-color:var(--acc)}
 html[data-aud=terrain] .tab:hover,html[data-aud=esn] .tab:hover{color:#fff}
 .tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 
@@ -192,6 +194,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 <div class="switch">
   <div class="wrap">
     <span class="brand"><span class="m"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></svg></span>Stova</span>
+    <a class="v2" href="https://mjdsisd-prog.github.io/toto2/" title="Nouvelle version de Stova (v36)">stova-V2</a>
     <div class="tabs" role="tablist" aria-label="Choisissez votre profil">
       <button class="tab" role="tab" data-aud="dsi">Je dirige l’IT</button>
       <button class="tab" role="tab" data-aud="terrain">Je gère le parc</button>
